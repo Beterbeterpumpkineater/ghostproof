@@ -35,6 +35,6 @@ npm test
 
 The test uses a temporary browser profile and checks the extension and preview at four widths. It verifies scenario transitions, evidence, keyboard navigation, permissions, browser storage and attempted network requests.
 
-## Rights
+## License
 
-The original GhostProof source is private. No public license is granted. Inter and IBM Plex Mono retain their [SIL Open Font License and copyright notices](src/fonts/OFL.txt). Build and test dependencies retain their respective licenses.
+The original code and documentation in this offline edition are available under the [MIT License](LICENSE). This repository contains only the standalone edition. Inter and IBM Plex Mono retain their [SIL Open Font License and copyright notices](src/fonts/OFL.txt). Build and test dependencies retain their respective licenses.

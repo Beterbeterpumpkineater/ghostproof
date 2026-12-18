@@ -57,7 +57,8 @@ const html = read("index.html");
 const inlineStyles = theme + "\n" + fontCSS(true) + "\n" + css;
 const nonceFree = "default-src 'none'; img-src data:; font-src data:; script-src " + digest(js) +
   "; style-src " + digest(inlineStyles) + "; connect-src 'none'; base-uri 'none'; form-action 'none'";
-const license = read("fonts/OFL.txt").replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+const license = fs.readFileSync(path.join(root, "LICENSE"), "utf8");
+const notices = (license + "\n" + read("fonts/OFL.txt")).replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 if (/<\/script/i.test(js) || /<\/style/i.test(inlineStyles)) throw new Error("Invalid inline resource");
 const preview = html
   .replace('<link rel="stylesheet" href="../workstation.css">', () => '<style>' + inlineStyles + '</style>')
@@ -65,7 +66,7 @@ const preview = html
   .replaceAll("../icons/icon-48.png", icon)
   .replace('<script src="main.js" defer></script>', "")
   .replace('<meta charset="utf-8">', () => '<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="' + nonceFree + '">')
-  .replace("</body>", () => "<script>" + js + "</script>\n<template id=\"font-license\">" + license + "</template>\n</body>");
+  .replace("</body>", () => "<script>" + js + "</script>\n<template id=\"licenses\">" + notices + "</template>\n</body>");
 
 // Construct the extension from an explicit list in a temporary directory.
 const stage = fs.mkdtempSync(path.join(tmpdir(), "ghostproof-"));
@@ -75,6 +76,7 @@ try {
     fs.writeFileSync(path.join(stage, file), bytes);
   }
   write("manifest.json", JSON.stringify(manifest, null, 2));
+  write("LICENSE", license);
   write("worker.js", worker);
   write("workstation.css", theme);
   write("sidepanel/index.html", html);

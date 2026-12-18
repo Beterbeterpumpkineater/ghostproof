@@ -23,6 +23,11 @@ try {
   const manifest = JSON.parse(fs.readFileSync(path.join(ext, "manifest.json"), "utf8"));
   assert.equal(manifest.content_scripts, undefined);
   assert.equal(manifest.name, "GhostProof");
+  for (const file of ["LICENSE", "sidepanel/fonts/OFL.txt"]) {
+    const notice = fs.readFileSync(path.join(ext, file), "utf8");
+    const html = fs.readFileSync(path.join(base, "preview/index.html"), "utf8");
+    assert.ok(html.includes(notice.replaceAll("&", "&amp;").replaceAll("<", "&lt;")));
+  }
   assert.deepEqual(manifest.permissions, ["sidePanel"]);
   for (const key of ["host_permissions", "optional_host_permissions", "optional_permissions",
     "externally_connectable", "web_accessible_resources", "oauth2"]) {

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Explore a fictional employer's hiring record in an offline Chrome side panel.",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
