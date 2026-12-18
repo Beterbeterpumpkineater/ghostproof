@@ -1,0 +1,130 @@
+{
+  "cases": {
+    "absent": {
+      "hold": "no-participation"
+    },
+    "before": {
+      "below": 0,
+      "counts": {
+        "decision": [
+          48,
+          50
+        ],
+        "opening": [
+          40,
+          40
+        ],
+        "pay": [
+          37,
+          40
+        ],
+        "process": [
+          39,
+          40
+        ],
+        "update": [
+          196,
+          200
+        ]
+      },
+      "example": null,
+      "grade": "B",
+      "missing": 3,
+      "offers": 8,
+      "reviewed": "2026-12-08",
+      "within": 8
+    },
+    "conflict": {
+      "hold": "link-mismatch"
+    },
+    "corrected": {
+      "below": 0,
+      "counts": {
+        "decision": [
+          48,
+          50
+        ],
+        "opening": [
+          40,
+          40
+        ],
+        "pay": [
+          38,
+          40
+        ],
+        "process": [
+          39,
+          40
+        ],
+        "update": [
+          196,
+          200
+        ]
+      },
+      "example": null,
+      "grade": "A",
+      "missing": 2,
+      "offers": 8,
+      "reviewed": "2026-12-14",
+      "within": 8
+    },
+    "custody": {
+      "hold": "link-custody"
+    },
+    "dispute": {
+      "hold": "dispute"
+    },
+    "expired": {
+      "hold": "withheld"
+    },
+    "original": {
+      "below": 2,
+      "counts": {
+        "decision": [
+          48,
+          50
+        ],
+        "opening": [
+          40,
+          40
+        ],
+        "pay": [
+          34,
+          40
+        ],
+        "process": [
+          39,
+          40
+        ],
+        "update": [
+          196,
+          200
+        ]
+      },
+      "example": {
+        "delivered": "2026-09-06",
+        "maximumCents": 9000000,
+        "minimumCents": 7000000,
+        "offeredCents": 6500000,
+        "published": "2026-08-04"
+      },
+      "grade": "B",
+      "missing": 4,
+      "offers": 8,
+      "reviewed": "2026-12-14",
+      "within": 6
+    },
+    "uncertain": {
+      "hold": "uncertain"
+    },
+    "unmatched": {
+      "hold": "identity"
+    }
+  },
+  "method": "0.2",
+  "thresholds": [
+    95,
+    85,
+    70
+  ]
+}

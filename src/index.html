@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GhostProof · Hiring transparency</title>
+  <link rel="icon" href="../icons/icon-48.png">
+  <link rel="stylesheet" href="../workstation.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img alt="" src="../icons/icon-48.png" width="25" height="25">GhostProof</div>
+      <span class="sample">Fictional job</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This offline example needs JavaScript. It runs entirely on this device.</noscript>
+    <p id="failure">If the example does not load, reopen GhostProof. No grade is available.</p>
+    <div id="app" hidden>
+      <div class="summary">
+        <div class="identity">
+          <span id="letter" role="img"></span>
+          <div>
+            <h1 id="employer">Employer 07</h1>
+            <p class="position">Operations analyst</p>
+            <p class="period">External hiring · Jul–Sep 2026</p>
+          </div>
+        </div>
+        <div class="lead">
+          <h2 id="reason"></h2>
+          <p id="context"></p>
+        </div>
+      </div>
+      <div class="picker">
+        <label for="scenario">Sample record</label>
+        <select id="scenario">
+          <option value="original">Original quarter</option>
+          <optgroup label="Another example">
+            <option value="before">Before a correction</option>
+            <option value="corrected">After a correction</option>
+          </optgroup>
+          <optgroup label="When to withhold">
+            <option value="absent">No participation</option>
+            <option value="dispute">Open dispute</option>
+            <option value="uncertain">Missing pay record</option>
+            <option value="conflict">Conflicting recipients</option>
+            <option value="custody">Shared source</option>
+            <option value="unmatched">Unmatched employer</option>
+            <option value="expired">Expired permission</option>
+          </optgroup>
+        </select>
+        <span id="reviewed"></span>
+      </div>
+      <div id="revision" hidden>
+        <p id="change"></p>
+        <button class="plain" type="button" id="compare"></button>
+      </div>
+      <div id="record"></div>
+      <div id="announce" class="sr" role="status" aria-atomic="true"></div>
+      <details id="worksheet">
+        <summary>Check a time commitment</summary>
+        <div class="sheet">
+          <p>A sample job promises a 90-minute limit. The recruiter requests two 45-minute interviews and a 60-minute assignment. Which terms apply?</p>
+          <fieldset>
+            <legend>Terms in the sample ad</legend>
+            <label><input type="checkbox" id="allTime" checked> The limit covers all required work</label>
+            <label><input type="checkbox" id="required" checked> The assignment is mandatory</label>
+            <label><input type="checkbox" id="samePath" checked> It comes in addition to both interviews</label>
+          </fieldset>
+          <output id="time" for="allTime required samePath" aria-live="polite"></output>
+          <span class="aside">This separate exercise never affects the employer grade.</span>
+        </div>
+      </details>
+      <details id="method">
+        <summary>How the grade works</summary>
+        <div class="method">
+          <p>GhostProof compares what applicants were told about openings, pay and hiring steps with what happened. Each check covers a different set of records. The lowest result sets the grade.</p>
+          <p id="cuts"></p>
+          <p>We count each hiring effort once, even if the employer reposts the job. In these examples, all teams and records are fictional. Each deadline runs in UTC calendar days, starting at day zero.</p>
+          <p>Missing evidence can make the grade uncertain. A dispute, an unconfirmed identity or expired permission removes the grade. An ungraded employer has no penalty.</p>
+          <p>The grade describes a past quarter. It cannot tell you whether this job is open, whether you will get an offer or how much you will earn.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap"><span>Offline · No browsing data</span><span id="version"></span></footer>
+</body>
+</html>

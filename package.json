@@ -1,0 +1,20 @@
+{
+  "name": "ghostproof",
+  "version": "0.1.0",
+  "description": "Explore a fictional employer's hiring record in an offline Chrome side panel.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "npm run build && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3"
+  }
+}
